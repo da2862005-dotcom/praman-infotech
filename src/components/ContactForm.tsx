@@ -156,7 +156,10 @@ export function ContactForm() {
   }
 
   const inputBase =
-    "mt-1.5 w-full rounded-lg border bg-white px-3.5 py-2.5 text-[15px] text-[#101A40] placeholder:text-[#9AA4B8] transition-all duration-200 focus:outline-none focus:ring-3 focus:ring-[#0868E8]/15 sm:mt-2 sm:rounded-sm sm:px-4 sm:py-3 sm:focus:ring-2 sm:focus:ring-[#0868E8]/20";
+    "peer mt-1.5 block w-full rounded-xl border bg-[#FAFBFD]/70 px-4 py-3 text-[15px] text-[#101A40] placeholder:text-[#94A3B8] shadow-[inset_0_1px_2px_rgba(16,26,64,0.02)] transition-all duration-250 hover:border-[#B9C8E4] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0875EE]/12";
+
+  const focusLine =
+    "pointer-events-none absolute bottom-[1px] left-3 right-3 h-[2px] origin-center scale-x-0 rounded-full bg-gradient-to-r from-[#0875EE] via-[#4DA6FF] to-[#0875EE] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] peer-focus:scale-x-100";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4 sm:space-y-6">
@@ -169,23 +172,28 @@ export function ContactForm() {
           >
             Full Name <span className="text-[#0868E8]">*</span>
           </label>
-          <input
-            id="fullName"
-            name="fullName"
-            type="text"
-            required
-            maxLength={100}
-            autoComplete="name"
-            placeholder="Your full name"
-            value={form.fullName}
-            onChange={(e) => updateField("fullName", e.target.value)}
-            aria-invalid={Boolean(fieldErrors.fullName)}
-            className={`${inputBase} ${
-              fieldErrors.fullName
-                ? "border-red-500 focus:border-red-500"
-                : "border-[#DCE2ED] focus:border-[#0868E8]"
-            }`}
-          />
+          <div className="relative">
+            <input
+              id="fullName"
+              name="fullName"
+              type="text"
+              required
+              maxLength={100}
+              autoComplete="name"
+              placeholder="Your full name"
+              value={form.fullName}
+              onChange={(e) => updateField("fullName", e.target.value)}
+              aria-invalid={Boolean(fieldErrors.fullName)}
+              className={`${inputBase} ${
+                fieldErrors.fullName
+                  ? "border-red-500 focus:border-red-500 focus:ring-red-500/12"
+                  : "border-[#DCE3F0] focus:border-[#0875EE]"
+              }`}
+            />
+            {!fieldErrors.fullName && (
+              <span aria-hidden="true" className={focusLine} />
+            )}
+          </div>
           {fieldErrors.fullName && (
             <p className="mt-1.5 text-[13px] text-red-600">
               {fieldErrors.fullName}
@@ -200,23 +208,28 @@ export function ContactForm() {
           >
             Email Address <span className="text-[#0868E8]">*</span>
           </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            maxLength={160}
-            autoComplete="email"
-            placeholder="you@company.com"
-            value={form.email}
-            onChange={(e) => updateField("email", e.target.value)}
-            aria-invalid={Boolean(fieldErrors.email)}
-            className={`${inputBase} ${
-              fieldErrors.email
-                ? "border-red-500 focus:border-red-500"
-                : "border-[#DCE2ED] focus:border-[#0868E8]"
-            }`}
-          />
+          <div className="relative">
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              maxLength={160}
+              autoComplete="email"
+              placeholder="you@company.com"
+              value={form.email}
+              onChange={(e) => updateField("email", e.target.value)}
+              aria-invalid={Boolean(fieldErrors.email)}
+              className={`${inputBase} ${
+                fieldErrors.email
+                  ? "border-red-500 focus:border-red-500 focus:ring-red-500/12"
+                  : "border-[#DCE3F0] focus:border-[#0875EE]"
+              }`}
+            />
+            {!fieldErrors.email && (
+              <span aria-hidden="true" className={focusLine} />
+            )}
+          </div>
           {fieldErrors.email && (
             <p className="mt-1.5 text-[13px] text-red-600">
               {fieldErrors.email}
@@ -234,23 +247,28 @@ export function ContactForm() {
           >
             Phone Number <span className="text-[#0868E8]">*</span>
           </label>
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            required
-            maxLength={24}
-            autoComplete="tel"
-            placeholder="Your phone number"
-            value={form.phone}
-            onChange={(e) => updateField("phone", e.target.value)}
-            aria-invalid={Boolean(fieldErrors.phone)}
-            className={`${inputBase} ${
-              fieldErrors.phone
-                ? "border-red-500 focus:border-red-500"
-                : "border-[#DCE2ED] focus:border-[#0868E8]"
-            }`}
-          />
+          <div className="relative">
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              required
+              maxLength={24}
+              autoComplete="tel"
+              placeholder="Your phone number"
+              value={form.phone}
+              onChange={(e) => updateField("phone", e.target.value)}
+              aria-invalid={Boolean(fieldErrors.phone)}
+              className={`${inputBase} ${
+                fieldErrors.phone
+                  ? "border-red-500 focus:border-red-500 focus:ring-red-500/12"
+                  : "border-[#DCE3F0] focus:border-[#0875EE]"
+              }`}
+            />
+            {!fieldErrors.phone && (
+              <span aria-hidden="true" className={focusLine} />
+            )}
+          </div>
           {fieldErrors.phone && (
             <p className="mt-1.5 text-[13px] text-red-600">
               {fieldErrors.phone}
@@ -266,22 +284,27 @@ export function ContactForm() {
             Company Name{" "}
             <span className="font-normal text-[#777777]">(optional)</span>
           </label>
-          <input
-            id="companyName"
-            name="companyName"
-            type="text"
-            maxLength={120}
-            autoComplete="organization"
-            placeholder="Your business or organization"
-            value={form.companyName}
-            onChange={(e) => updateField("companyName", e.target.value)}
-            aria-invalid={Boolean(fieldErrors.companyName)}
-            className={`${inputBase} ${
-              fieldErrors.companyName
-                ? "border-red-500 focus:border-red-500"
-                : "border-[#DCE2ED] focus:border-[#0868E8]"
-            }`}
-          />
+          <div className="relative">
+            <input
+              id="companyName"
+              name="companyName"
+              type="text"
+              maxLength={120}
+              autoComplete="organization"
+              placeholder="Your business or organization"
+              value={form.companyName}
+              onChange={(e) => updateField("companyName", e.target.value)}
+              aria-invalid={Boolean(fieldErrors.companyName)}
+              className={`${inputBase} ${
+                fieldErrors.companyName
+                  ? "border-red-500 focus:border-red-500 focus:ring-red-500/12"
+                  : "border-[#DCE3F0] focus:border-[#0875EE]"
+              }`}
+            />
+            {!fieldErrors.companyName && (
+              <span aria-hidden="true" className={focusLine} />
+            )}
+          </div>
           {fieldErrors.companyName && (
             <p className="mt-1.5 text-[13px] text-red-600">
               {fieldErrors.companyName}
@@ -299,26 +322,31 @@ export function ContactForm() {
           >
             Service Required <span className="text-[#0868E8]">*</span>
           </label>
-          <select
-            id="service"
-            name="service"
-            required
-            value={form.service}
-            onChange={(e) => updateField("service", e.target.value)}
-            aria-invalid={Boolean(fieldErrors.service)}
-            className={`${inputBase} ${
-              fieldErrors.service
-                ? "border-red-500 focus:border-red-500"
-                : "border-[#DCE2ED] focus:border-[#0868E8]"
-            }`}
-          >
-            <option value="">Select a service</option>
-            {CONTACT_SERVICE_OPTIONS.map((service) => (
-              <option key={service} value={service}>
-                {service}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              id="service"
+              name="service"
+              required
+              value={form.service}
+              onChange={(e) => updateField("service", e.target.value)}
+              aria-invalid={Boolean(fieldErrors.service)}
+              className={`${inputBase} ${
+                fieldErrors.service
+                  ? "border-red-500 focus:border-red-500 focus:ring-red-500/12"
+                  : "border-[#DCE3F0] focus:border-[#0875EE]"
+              }`}
+            >
+              <option value="">Select a service</option>
+              {CONTACT_SERVICE_OPTIONS.map((service) => (
+                <option key={service} value={service}>
+                  {service}
+                </option>
+              ))}
+            </select>
+            {!fieldErrors.service && (
+              <span aria-hidden="true" className={focusLine} />
+            )}
+          </div>
           {fieldErrors.service && (
             <p className="mt-1.5 text-[13px] text-red-600">
               {fieldErrors.service}
@@ -334,25 +362,30 @@ export function ContactForm() {
             Project Budget{" "}
             <span className="font-normal text-[#777777]">(optional)</span>
           </label>
-          <select
-            id="budget"
-            name="budget"
-            value={form.budget}
-            onChange={(e) => updateField("budget", e.target.value)}
-            aria-invalid={Boolean(fieldErrors.budget)}
-            className={`${inputBase} ${
-              fieldErrors.budget
-                ? "border-red-500 focus:border-red-500"
-                : "border-[#DCE2ED] focus:border-[#0868E8]"
-            }`}
-          >
-            <option value="">Select budget range</option>
-            {CONTACT_BUDGET_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              id="budget"
+              name="budget"
+              value={form.budget}
+              onChange={(e) => updateField("budget", e.target.value)}
+              aria-invalid={Boolean(fieldErrors.budget)}
+              className={`${inputBase} ${
+                fieldErrors.budget
+                  ? "border-red-500 focus:border-red-500 focus:ring-red-500/12"
+                  : "border-[#DCE3F0] focus:border-[#0875EE]"
+              }`}
+            >
+              <option value="">Select budget range</option>
+              {CONTACT_BUDGET_OPTIONS.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+            {!fieldErrors.budget && (
+              <span aria-hidden="true" className={focusLine} />
+            )}
+          </div>
           {fieldErrors.budget && (
             <p className="mt-1.5 text-[13px] text-red-600">
               {fieldErrors.budget}
@@ -374,22 +407,27 @@ export function ContactForm() {
             {form.details.length}/3000
           </span>
         </div>
-        <textarea
-          id="details"
-          name="details"
-          rows={5}
-          required
-          maxLength={3000}
-          placeholder="Tell us about your project, goals, and ideal timeline..."
-          value={form.details}
-          onChange={(e) => updateField("details", e.target.value)}
-          aria-invalid={Boolean(fieldErrors.details)}
-          className={`${inputBase} resize-y ${
-            fieldErrors.details
-              ? "border-red-500 focus:border-red-500"
-              : "border-[#DCE2ED] focus:border-[#0868E8]"
-          }`}
-        />
+        <div className="relative">
+          <textarea
+            id="details"
+            name="details"
+            rows={5}
+            required
+            maxLength={3000}
+            placeholder="Tell us about your project, goals, and ideal timeline..."
+            value={form.details}
+            onChange={(e) => updateField("details", e.target.value)}
+            aria-invalid={Boolean(fieldErrors.details)}
+            className={`${inputBase} resize-y ${
+              fieldErrors.details
+                ? "border-red-500 focus:border-red-500 focus:ring-red-500/12"
+                : "border-[#DCE3F0] focus:border-[#0875EE]"
+            }`}
+          />
+          {!fieldErrors.details && (
+            <span aria-hidden="true" className={focusLine} />
+          )}
+        </div>
         {fieldErrors.details && (
           <p className="mt-1.5 text-[13px] text-red-600">
             {fieldErrors.details}
@@ -420,17 +458,21 @@ export function ContactForm() {
       )}
 
       {/* Submit button & supporting helper text */}
-      <div className="space-y-2.5 pt-1 sm:space-y-3 sm:pt-0">
+      <div className="space-y-3 pt-2">
         <button
           type="submit"
-          className="btn-lift group inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#16A34A] px-5 py-3.5 text-[14.5px] font-semibold text-white shadow-[0_8px_22px_rgba(22,163,74,0.22)] hover:bg-[#15803D] hover:shadow-[0_10px_26px_rgba(22,163,74,0.3)] active:scale-[0.975] sm:w-auto sm:gap-2.5 sm:rounded-sm sm:px-7 sm:text-[15px] sm:shadow-none"
+          className="btn-lift group relative inline-flex w-full items-center justify-center gap-2.5 overflow-hidden whitespace-nowrap rounded-xl bg-gradient-to-r from-[#16A34A] via-[#18984E] to-[#128C7E] px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_12px_28px_rgba(22,163,74,0.32)] transition-all duration-300 hover:shadow-[0_16px_36px_rgba(22,163,74,0.42)] active:scale-[0.98] sm:w-auto sm:px-8"
         >
-          <WhatsAppIcon className="h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-110" />
-          <span>Send Enquiry on WhatsApp</span>
-          <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+          />
+          <WhatsAppIcon className="relative z-10 h-[18px] w-[18px] shrink-0 transition-transform duration-250 group-hover:scale-110" />
+          <span className="relative z-10">Send Enquiry on WhatsApp</span>
+          <ArrowUpRight className="relative z-10 h-4 w-4 shrink-0 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </button>
 
-        <p className="text-center text-[12.5px] text-[#777777] sm:text-left sm:text-[13px]">
+        <p className="text-center text-[12.5px] text-[#64748B] sm:text-left sm:text-[13px]">
           You&apos;ll be redirected to WhatsApp to send your enquiry.
         </p>
       </div>

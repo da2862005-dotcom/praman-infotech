@@ -21,7 +21,7 @@ export function CopyEmailButton({ email }: { email: string }) {
       type="button"
       onClick={handleCopy}
       aria-label={copied ? "Email copied to clipboard" : `Copy ${email}`}
-      className="inline-flex items-center gap-1.5 rounded-sm border border-[#E6EAF2] bg-white px-3 py-1.5 text-[12.5px] font-semibold text-[#101A40] transition-colors duration-200 hover:border-[#0868E8]/45 hover:bg-[#F5F9FF] hover:text-[#0868E8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0868E8]"
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#DCE5F4] bg-[#F8FAFE] px-3 py-1.5 text-[12.5px] font-semibold text-[#101A40] transition-all duration-200 hover:border-[#0875EE]/50 hover:bg-[#EEF5FF] hover:text-[#0875EE] active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0875EE]"
     >
       {copied ? (
         <>
