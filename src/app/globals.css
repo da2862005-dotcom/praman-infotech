@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-blue: #0868e8;
+  --color-brand-blue-dark: #0653bc;
+  --color-brand-blue-bright: #2e8fff;
+  --color-brand-blue-light: #eaf2fe;
+  --color-brand-navy: #101a40;
+  --color-brand-navy-deep: #0b122e;
+  --color-brand-navy-soft: #1a285c;
+  --color-brand-white: #ffffff;
+  --color-brand-grey: #777777;
+  --color-brand-grey-dark: #4b5563;
+  --color-brand-surface: #f6f8fc;
+  --color-brand-line: #e6eaf2;
+
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #ffffff;
+    color: #101a40;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #101a40;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #0868e8;
+    color: #ffffff;
+  }
+}
+
+/* Brand blue gradient text — restrained, high-contrast */
+.text-brand-gradient {
+  background: linear-gradient(115deg, #0868e8 0%, #2b8cff 55%, #0d47a1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle architectural grid background */
+.bg-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 26, 64, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 26, 64, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-subtle-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-subtle-dots {
+  background-image: radial-gradient(rgba(8, 104, 232, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Refined link underline micro-interaction */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1.5px;
+  width: 100%;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Tactile button lift micro-interaction */
+.btn-lift {
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.btn-lift:hover {
+  transform: translateY(-1.5px);
+}
+
+.btn-lift:active {
+  transform: translateY(0px) scale(0.985);
+}
+
+/* Infinite seamless client logo marquee (pure CSS, GPU-composited) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-viewport {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .editorial-link::after,
+  .btn-lift {
+    transition: none;
+  }
+  .btn-lift:hover,
+  .btn-lift:active {
+    transform: none;
+  }
+  .marquee-viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow-x: auto;
+  }
+  .marquee-track {
+    animation: none;
+    width: auto;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .marquee-clone {
+    display: none;
+  }
+}
