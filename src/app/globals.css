@@ -148,6 +148,13 @@
   animation: marquee-scroll 34s linear infinite;
 }
 
+.hero-ticker-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 24s linear infinite;
+}
+
 .marquee-viewport:hover .marquee-track,
 .marquee-viewport:focus-within .marquee-track {
   animation-play-state: paused;
@@ -170,7 +177,8 @@
     mask-image: none;
     overflow-x: auto;
   }
-  .marquee-track {
+  .marquee-track,
+  .hero-ticker-track {
     animation: none;
     width: auto;
     justify-content: center;
@@ -179,4 +187,13 @@
   .marquee-clone {
     display: none;
   }
+}
+
+/* Hide scrollbars cleanly for horizontal pill scrollers on mobile */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

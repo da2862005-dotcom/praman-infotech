@@ -167,6 +167,37 @@ export function TechLogo({
           <path fill="none" stroke="#00AD9F" strokeWidth="1.6" d="M10.5 10.5l11 11M21.5 10.5l-11 11M16 4.8v22.4" />
         </svg>
       );
+    case "render":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="6" fill="#0D1117" />
+          <path
+            fill="#FFFFFF"
+            d="M21.8 9.2a4.8 4.8 0 00-4.7 3.9 4.5 4.5 0 01-4.4 3.6H9.4v6.1h4.1v-2.4a1.6 1.6 0 011.6-1.6h1.6a4.8 4.8 0 105.1-9.6z"
+          />
+        </svg>
+      );
+    case "cloudflare":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
+          <path
+            fill="#F38020"
+            d="M22.2 21.5l.6-2c.3-1 .1-1.9-.5-2.5-.6-.6-1.5-.9-2.5-.9l-9.2.1a.4.4 0 01-.4-.4c0-.2.2-.4.4-.4l9.3-.1c1.3 0 2.5-.9 2.9-2.1l.4-1.2a.4.4 0 00-.1-.4A6.2 6.2 0 0011.4 13a3 3 0 00-2-.5 3.1 3.1 0 00-2.8 3.2c0 .2 0 .4.1.6A4.1 4.1 0 003 20.4c0 .4.1.8.2 1.1h19z"
+          />
+          <path
+            fill="#FAAE40"
+            d="M24.2 14.2h-.3c-.1 0-.2.1-.2.2l-.4 1.3c-.3 1-.1 1.9.5 2.5.6.6 1.5.9 2.5.9h2.2c.2 0 .4.2.4.4 0 .2-.1.4-.3.4l-2.3.1c-1.3 0-2.5.9-2.9 2.1h5.6a.6.6 0 00.6-.4 4.3 4.3 0 00-5.4-7.5z"
+          />
+        </svg>
+      );
+    case "framer":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
+          <path fill="#101A40" d="M8 4h16v8h-8L8 4z" />
+          <path fill="#0875EE" d="M8 12h8l8 8H8v-8z" />
+          <path fill="#5EA8FF" d="M8 20h8v8l-8-8z" />
+        </svg>
+      );
     case "cloud":
       return (
         <svg viewBox="0 0 32 32" className={className} aria-hidden="true">

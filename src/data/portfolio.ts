@@ -13,9 +13,10 @@ export interface ProjectItem {
   description: string;
   overview: string;
   features: string[];
-  websiteUrl: string;
+  websiteUrl?: string;
   screenshot: string;
   screenshotAlt: string;
+  visualMode?: "screenshot" | "logo";
   serviceQuery: string;
   featured: boolean;
 }
@@ -54,6 +55,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     screenshot: "/images/projects/dorva-tech-review.png",
     screenshotAlt:
       "Dorva Tech Review live website showing the AI-powered Google review QR code platform",
+    visualMode: "screenshot",
     serviceQuery: "Web Application Development",
     featured: true,
   },
@@ -78,6 +80,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     screenshot: "/images/projects/arvalli-brandpack.png",
     screenshotAlt:
       "Arvalli Brandpack live business website showcasing custom packaging and branding solutions",
+    visualMode: "screenshot",
     serviceQuery: "Website Development",
     featured: true,
   },
@@ -104,7 +107,25 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     screenshot: "/images/projects/idea2business.png",
     screenshotAlt:
       "Idea2Business live AI startup intelligence dashboard and analysis platform",
+    visualMode: "screenshot",
     serviceQuery: "Web Application Development",
     featured: true,
+  },
+  {
+    id: "krushiv-agro",
+    number: "04",
+    title: "Krushiv Agro",
+    category: "Business Website",
+    filterCategories: ["Websites", "Business Websites"],
+    description:
+      "A verified client project for Krushiv Agro. Full website preview and live link will be published here once provided.",
+    overview:
+      "Krushiv Agro is part of our verified client showcase. We display the official brand logo here until the final live website URL and screenshot preview are shared for public listing.",
+    features: ["Client Brand Showcase", "Responsive Digital Presence"],
+    screenshot: "/images/clients/krushiv-agro.png",
+    screenshotAlt: "Krushiv Agro official brand logo",
+    visualMode: "logo",
+    serviceQuery: "Website Development",
+    featured: false,
   },
 ];
