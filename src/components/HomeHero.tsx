@@ -11,7 +11,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
-import { StudioOrbitalObject } from "./StudioOrbitalObject";
+import { HeroLaptopShowcase } from "./HeroLaptopShowcase";
 import { EASE_PREMIUM } from "./MotionProvider";
 
 const TICKER_ITEMS = [
@@ -291,7 +291,7 @@ export function HomeHero() {
           style={prefersReduced ? undefined : { y: objectParallax }}
           className="lg:col-span-5"
         >
-          <StudioOrbitalObject />
+          <HeroLaptopShowcase />
         </motion.div>
       </div>
 

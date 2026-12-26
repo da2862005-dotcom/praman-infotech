@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Lock } from "lucide-react";
 import { HomeHero } from "@/components/HomeHero";
+import { WorkProcessShowcase } from "@/components/WorkProcessShowcase";
 import { ClientLogoMarquee } from "@/components/ClientLogoMarquee";
 import { FinalCTA } from "@/components/FinalCTA";
 import { ImageReveal, Reveal } from "@/components/MotionProvider";
@@ -63,81 +64,13 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. MIDNIGHT NAVY HERO + INTERACTIVE 3D OBJECT + TICKER */}
+      {/* 1. MIDNIGHT NAVY HERO + 3D LAPTOP SHOWCASE + TICKER */}
       <HomeHero />
 
-      {/* 2. COMPANY INTRODUCTION — Pure white editorial manifesto */}
-      <section
-        id="company-intro"
-        className="scroll-mt-16 border-b border-[#E6EAF2] bg-white"
-      >
-        <div className="mx-auto max-w-7xl px-5 py-16 min-[420px]:px-6 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
-          <Reveal>
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-              <div className="lg:col-span-3">
-                <div className="inline-flex items-center gap-2.5 text-[11.5px] font-semibold uppercase tracking-[0.22em] text-[#0875EE]">
-                  <span className="h-[1.5px] w-6 bg-[#0875EE]" />
-                  Who We Are
-                </div>
-                <p className="mt-3 hidden font-mono text-[12px] text-[#94A3B8] lg:block">
-                  01 / STUDIO
-                </p>
-              </div>
-
-              <div className="lg:col-span-9">
-                <p className="max-w-4xl text-[26px] font-bold leading-[1.28] tracking-[-0.032em] text-[#101B42] sm:text-[36px] lg:text-[42px] lg:leading-[1.24]">
-                  We are Praman Infotech. We help businesses build their digital
-                  presence through{" "}
-                  <span className="text-[#0875EE]">creative design</span> and{" "}
-                  <span className="text-[#0875EE]">reliable technology</span>.
-                </p>
-
-                <div className="mt-10 grid gap-6 border-t border-[#E4EAF3] pt-7 sm:grid-cols-3 sm:gap-8">
-                  <div>
-                    <p className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.18em] text-[#0875EE]">
-                      01 · Design
-                    </p>
-                    <p className="mt-2 text-[17px] font-bold tracking-[-0.015em] text-[#101B42]">
-                      Clean, Purposeful UI
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.18em] text-[#0875EE]">
-                      02 · Engineering
-                    </p>
-                    <p className="mt-2 text-[17px] font-bold tracking-[-0.015em] text-[#101B42]">
-                      Fast &amp; Maintainable
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.18em] text-[#0875EE]">
-                      03 · Support
-                    </p>
-                    <p className="mt-2 text-[17px] font-bold tracking-[-0.015em] text-[#101B42]">
-                      Built for Real Growth
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-9">
-                  <Link
-                    href="/about"
-                    className="editorial-link text-[15px] font-semibold text-[#101B42]"
-                  >
-                    <span>More about us</span>
-                    <ArrowRight className="h-4 w-4 text-[#0875EE]" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 3. CLIENTS & PARTNERS — Verified real logo marquee */}
+      {/* 2. OUR CLIENTS & PARTNERS — Verified real logo marquee */}
       <ClientLogoMarquee />
 
-      {/* 4. SERVICES — Editorial interactive horizontal rows (zero repetitive boxes) */}
+      {/* 3. WHAT WE DO / CAPABILITIES — Editorial interactive horizontal rows */}
       <section className="relative bg-white">
         <div className="mx-auto max-w-7xl px-5 py-20 min-[420px]:px-6 sm:px-8 lg:px-10 lg:py-28">
           <Reveal>
@@ -205,6 +138,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 4. OUR WORK PROCESS — Interactive scroll-animated journey */}
+      <WorkProcessShowcase />
 
       {/* 5. FEATURED LIVE WORK — Contrasting Deep Midnight Navy Studio Showcase */}
       <section className="relative overflow-hidden bg-[#0B122E] text-white">
